@@ -1,13 +1,13 @@
 # ibaciu6.github.io
 
-Personal front page — a minimal, text-first link hub.
+Personal bio page.
 
 👉 **[ibaciu6.github.io](https://ibaciu6.github.io)**
 
-One short introduction and a tight list of links: the generated RSS feeds,
-the in-browser reader, the OPML bundle, and GitHub. No repo list, no
-dashboard, no client-side data fetching — private repositories are never
-referenced.
+A short introduction and a single call to action: **Repositories**, pointing at
+`https://github.com/ibaciu6?tab=repositories`. Anonymous visitors to that tab
+only see public repositories, so private work is never exposed or linked — the
+page lists no repository names of its own.
 
 **Deployment**
 
@@ -15,6 +15,5 @@ Push to `main` — GitHub Pages auto-deploys to `ibaciu6.github.io`.
 
 **Built with**
 
-A single static HTML file. Vanilla CSS, no JavaScript, no fonts or assets
-loaded from third parties. Respects `prefers-color-scheme` and
-`prefers-reduced-motion`.
+One static HTML file. Vanilla CSS, no JavaScript, no third-party fonts or
+requests, dark theme, responsive down to small phones, reduced-motion aware.

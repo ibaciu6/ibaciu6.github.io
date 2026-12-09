@@ -4,178 +4,236 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ionut Baciu</title>
-  <meta name="description" content="Ionut Baciu — small, practical tools for the web. Generated RSS feeds for streaming sites, a browser reader, and public code on GitHub.">
-  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Ionut Baciu — I build small, useful tools for the web: an RSS generator for streaming sites, browser extensions, and automation scripts.">
+  <meta name="theme-color" content="#08080a">
   <meta property="og:title" content="Ionut Baciu">
-  <meta property="og:description" content="Small, practical tools for the web: generated RSS feeds, a browser reader, and public code on GitHub.">
+  <meta property="og:description" content="I build small, useful tools for the web: an RSS generator for streaming sites, browser extensions, and automation scripts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ibaciu6.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8860b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EIB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EIB%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #fbfaf7;
-      --text: #1b1a17;
-      --muted: #6d6a63;
-      --line: #e5e1d9;
-      --accent: #9a6a08;
-      --accent-soft: #b8860b;
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e0e10;
-        --text: #ecebe7;
-        --muted: #9b988f;
-        --line: #26252a;
-        --accent: #e0a33e;
-        --accent-soft: #e0a33e;
-      }
+      color-scheme: dark;
+      --bg: #08080a;
+      --panel: #101014;
+      --border: #232329;
+      --border-strong: #35353d;
+      --text: #fafafa;
+      --muted: #a6a6b0;
+      --faint: #8b8b95;
+      --accent: #60a5fa;
+      --accent-strong: #2563eb;
+      --accent-strong-hover: #1d4ed8;
+      --radius: 18px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      display: flex;
-      justify-content: center;
+      overflow-x: hidden;
     }
-    main {
+    /* soft ambient light */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    body::before { top: -28vmax; left: -20vmax; background: #2563eb; }
+    body::after { bottom: -32vmax; right: -18vmax; background: #7c3aed; }
+
+    .panel {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 38rem;
-      padding: clamp(3.5rem, 12vh, 7rem) clamp(1.25rem, 5vw, 2rem) 4rem;
+      max-width: 42rem;
+      background: linear-gradient(180deg, rgba(24, 24, 29, 0.92), rgba(16, 16, 20, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 5vw, 3.25rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 6vw, 2.9rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+    .identity { display: flex; align-items: center; gap: 1.15rem; }
+    .avatar {
+      flex-shrink: 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
     }
-    .intro {
-      margin-top: 1.1rem;
-      max-width: 32rem;
-      font-size: 1.02rem;
-      color: var(--muted);
-    }
-    .intro strong { color: var(--text); font-weight: 600; }
-
-    nav { margin-top: 3.25rem; }
-    .links { list-style: none; border-top: 1px solid var(--line); }
-    .links li { border-bottom: 1px solid var(--line); }
-    .link {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      grid-template-areas: "label arrow" "desc arrow";
+    .avatar span {
+      display: flex;
       align-items: center;
-      gap: 0 1.25rem;
-      padding: 1.15rem 0.25rem;
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.15s ease;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--panel);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
     }
-    .link-label {
-      grid-area: label;
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: 0.005em;
+    h1 {
+      font-size: clamp(1.7rem, 4.5vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
-    .link-desc {
-      grid-area: desc;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .link-arrow {
-      grid-area: arrow;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-    .link:hover .link-label,
-    .link:focus-visible .link-label { color: var(--accent); }
-    .link:hover .link-arrow,
-    .link:focus-visible .link-arrow {
+    .handle {
+      margin-top: 0.3rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
       color: var(--accent);
-      transform: translateX(3px);
     }
-    .link:focus-visible {
-      outline: 2px solid var(--accent-soft);
-      outline-offset: 4px;
-      border-radius: 4px;
+
+    .tagline {
+      margin-top: 2rem;
+      font-size: clamp(1.12rem, 2.6vw, 1.3rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
     }
+    .bio { margin-top: 0.9rem; color: var(--muted); font-size: 0.98rem; max-width: 36rem; }
+    .bio p + p { margin-top: 0.8rem; }
+    .bio strong { color: var(--text); font-weight: 600; }
+
+    .focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.6rem;
+      list-style: none;
+    }
+    .focus li {
+      padding: 0.28rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--faint);
+      letter-spacing: 0.01em;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.35rem;
+      padding-top: 1.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.3rem;
+      border-radius: 10px;
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .cta .arrow { font-size: 0.95rem; transition: transform 0.15s ease; }
+    .cta:hover {
+      background: var(--accent-strong-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
+    }
+    .cta:hover .arrow { transform: translate(2px, -2px); }
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .cta-note { font-size: 0.82rem; color: var(--faint); }
 
     footer {
-      margin-top: 3.5rem;
-      font-size: 0.78rem;
-      color: var(--muted);
+      position: relative;
+      z-index: 1;
+      margin-top: 1.5rem;
+      font-size: 0.76rem;
+      color: #6f6f79;
     }
-    footer a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
-    footer a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
     @media (max-width: 30rem) {
-      .link { gap: 0 0.75rem; }
+      .avatar { width: 68px; height: 68px; }
+      .avatar span { font-size: 1.5rem; }
+      .cta { width: 100%; justify-content: center; }
+      .cta-note { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Ionut Baciu</h1>
-      <p class="intro">
-        I build small, practical tools: a config-driven RSS generator for streaming
-        sites, a few browser extensions, and scripts that scratch my own itches.
-        The useful parts are public.
-      </p>
+  <main class="panel">
+    <header class="identity">
+      <div class="avatar" aria-hidden="true"><span>IB</span></div>
+      <div>
+        <h1>Ionut Baciu</h1>
+        <p class="handle">@ibaciu6</p>
+      </div>
     </header>
 
-    <nav aria-label="Links">
-      <ul class="links">
-        <li>
-          <a class="link" href="https://ibaciu6.github.io/rss-generator/">
-            <span class="link-label">RSS feeds</span>
-            <span class="link-desc">Generated feeds for the streaming sites I follow, rebuilt hourly</span>
-            <span class="link-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="link" href="https://ibaciu6.github.io/rss-generator/reader.html">
-            <span class="link-label">Reader</span>
-            <span class="link-desc">Read the feeds in the browser, no account needed</span>
-            <span class="link-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="link" href="https://ibaciu6.github.io/rss-generator/feeds.opml">
-            <span class="link-label">OPML file</span>
-            <span class="link-desc">Subscribe to every feed at once in your own reader</span>
-            <span class="link-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="link" href="https://github.com/ibaciu6">
-            <span class="link-label">GitHub</span>
-            <span class="link-desc">Source, extensions, and everything else I make</span>
-            <span class="link-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <p class="tagline">I build small, useful tools for the web.</p>
 
-    <footer>
-      &copy; 2026 Ionut Baciu &middot; <a href="https://github.com/ibaciu6/ibaciu6.github.io">source</a>
-    </footer>
+    <div class="bio">
+      <p>
+        I turn repetitive, annoying tasks into something quiet and automatic —
+        mostly with Python and JavaScript. My main project is an
+        <strong>RSS generator</strong> that turns dozens of Romanian and English
+        streaming sites into clean feeds, enriched with TMDb artwork and
+        rebuilt every hour.
+      </p>
+      <p>
+        I also publish browser extensions for Chrome, Firefox and Edge, and
+        userscripts that fix one specific annoyance at a time. If a tool saves
+        you a click, it did its job.
+      </p>
+    </div>
+
+    <ul class="focus" aria-label="Things I work with">
+      <li>Python</li>
+      <li>RSS &amp; scraping</li>
+      <li>Browser extensions</li>
+      <li>Automation</li>
+    </ul>
+
+    <div class="cta-row">
+      <a class="cta" href="https://github.com/ibaciu6?tab=repositories">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
+        </svg>
+        Repositories
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <p class="cta-note">All public code lives on GitHub.</p>
+    </div>
   </main>
+
+  <footer>&copy; 2026 Ionut Baciu</footer>
 </body>
 </html>
