@@ -1,20 +1,20 @@
 # ibaciu6.github.io
 
-Personal GitHub Pages dashboard — repo overview, RSS feed health, and links.
+Personal front page — a minimal, text-first link hub.
 
 👉 **[ibaciu6.github.io](https://ibaciu6.github.io)**
 
-Lightweight single-page dashboard built with vanilla HTML/CSS/JS. Fetches live stats from the [rss-generator](https://github.com/ibaciu6/rss-generator) project to display feed health.
-
-**Features**
-- Repo cards with language badges and recency
-- Activity heatmap (6-month timeline)
-- Language breakdown bar + legend
-- RSS feed health ticker (fetched live from rss-generator GH Pages)
-- Quick links to GitHub profile, repos, RSS generator, OPML download
+One short introduction and a tight list of links: the generated RSS feeds,
+the in-browser reader, the OPML bundle, and GitHub. No repo list, no
+dashboard, no client-side data fetching — private repositories are never
+referenced.
 
 **Deployment**
+
 Push to `main` — GitHub Pages auto-deploys to `ibaciu6.github.io`.
 
 **Built with**
-Vanilla HTML, CSS (dark theme, monospace), vanilla JS — no frameworks, no build step.
+
+A single static HTML file. Vanilla CSS, no JavaScript, no fonts or assets
+loaded from third parties. Respects `prefers-color-scheme` and
+`prefers-reduced-motion`.

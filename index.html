@@ -4,169 +4,178 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ionut Baciu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Ionut Baciu — small, practical tools for the web. Generated RSS feeds for streaming sites, a browser reader, and public code on GitHub.">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Ionut Baciu">
+  <meta property="og:description" content="Small, practical tools for the web: generated RSS feeds, a browser reader, and public code on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ibaciu6.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8860b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EIB%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #18181b;
-      --surface2: #27272a;
-      --border: #3f3f46;
-      --text: #fafafa;
-      --muted: #a1a1aa;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --green: #22c55e;
-      --yellow: #eab308;
-      --red: #ef4444;
-      --radius: 12px;
+      color-scheme: light dark;
+      --bg: #fbfaf7;
+      --text: #1b1a17;
+      --muted: #6d6a63;
+      --line: #e5e1d9;
+      --accent: #9a6a08;
+      --accent-soft: #b8860b;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e10;
+        --text: #ecebe7;
+        --muted: #9b988f;
+        --line: #26252a;
+        --accent: #e0a33e;
+        --accent-soft: #e0a33e;
+      }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
+      font-family: var(--sans);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      display: flex;
+      justify-content: center;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px 64px; }
-
-    /* ── Header ── */
-    .header {
-      display: flex; align-items: center; gap: 20px; margin-bottom: 48px;
-    }
-    .avatar {
-      width: 72px; height: 72px; border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.75rem; font-weight: 700; color: white; flex-shrink: 0;
-      box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border);
-    }
-    .header-text h1 {
-      font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em;
-      background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .header-links {
-      margin-left: auto; display: flex; gap: 10px;
-    }
-    .header-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
-      padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
-      transition: all 0.2s;
-    }
-    .header-links a:hover {
-      color: var(--text); border-color: var(--muted); background: var(--surface);
+    main {
+      width: 100%;
+      max-width: 38rem;
+      padding: clamp(3.5rem, 12vh, 7rem) clamp(1.25rem, 5vw, 2rem) 4rem;
     }
 
-    /* ── Card ── */
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 6vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
-    .card-title {
-      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px;
-      display: flex; align-items: center; gap: 8px;
+    .intro {
+      margin-top: 1.1rem;
+      max-width: 32rem;
+      font-size: 1.02rem;
+      color: var(--muted);
     }
-    .card-title::before {
-      content: ''; width: 8px; height: 8px; border-radius: 50%;
-    }
-    .card-title.green::before { background: var(--green); }
-    .card-title.blue::before { background: var(--accent); }
+    .intro strong { color: var(--text); font-weight: 600; }
 
-    /* ── Repo Grid ── */
-    .repo-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px;
+    nav { margin-top: 3.25rem; }
+    .links { list-style: none; border-top: 1px solid var(--line); }
+    .links li { border-bottom: 1px solid var(--line); }
+    .link {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "label arrow" "desc arrow";
+      align-items: center;
+      gap: 0 1.25rem;
+      padding: 1.15rem 0.25rem;
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
-    .repo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; transition: all 0.2s; cursor: pointer;
-      text-decoration: none; color: inherit; display: block;
+    .link-label {
+      grid-area: label;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
     }
-    .repo-card:hover {
-      border-color: var(--accent); transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.08);
+    .link-desc {
+      grid-area: desc;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
-    .rc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .rc-icon { font-size: 1.1rem; }
-    .rc-name { font-size: 0.95rem; font-weight: 600; color: var(--accent); }
-    .rc-desc {
-      font-size: 0.82rem; color: var(--muted); line-height: 1.6;
-      margin-bottom: 14px; min-height: 40px;
+    .link-arrow {
+      grid-area: arrow;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      transition: transform 0.15s ease, color 0.15s ease;
     }
-    .rc-footer { display: flex; align-items: center; gap: 12px; font-size: 0.75rem; color: var(--muted); }
-    .rc-lang { display: flex; align-items: center; gap: 5px; }
-    .rc-lang .ldot { width: 8px; height: 8px; border-radius: 50%; }
+    .link:hover .link-label,
+    .link:focus-visible .link-label { color: var(--accent); }
+    .link:hover .link-arrow,
+    .link:focus-visible .link-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+    .link:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
 
-    @media (max-width: 640px) {
-      .container { padding: 24px 16px 40px; }
-      .header { flex-direction: column; align-items: flex-start; gap: 16px; }
-      .header-links { margin-left: 0; width: 100%; }
-      .header-links a { flex: 1; text-align: center; }
-      .repo-grid { grid-template-columns: 1fr; }
+    footer {
+      margin-top: 3.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+    footer a:hover { color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+    @media (max-width: 30rem) {
+      .link { gap: 0 0.75rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="avatar">IB</div>
-      <div class="header-text">
-        <h1>Ionut Baciu</h1>
-      </div>
-      <div class="header-links">
-        <a href="https://github.com/ibaciu6" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://ibaciu6.github.io/rss-generator/" target="_blank" rel="noopener">RSS Feeds</a>
-      </div>
-    </div>
+  <main>
+    <header>
+      <h1>Ionut Baciu</h1>
+      <p class="intro">
+        I build small, practical tools: a config-driven RSS generator for streaming
+        sites, a few browser extensions, and scripts that scratch my own itches.
+        The useful parts are public.
+      </p>
+    </header>
 
-    <div style="margin-bottom: 16px;">
-      <div class="card-title blue" style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px;">
-        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;"></span> Projects
-      </div>
-      <div class="repo-grid" id="repoGrid"></div>
-    </div>
-  </div>
+    <nav aria-label="Links">
+      <ul class="links">
+        <li>
+          <a class="link" href="https://ibaciu6.github.io/rss-generator/">
+            <span class="link-label">RSS feeds</span>
+            <span class="link-desc">Generated feeds for the streaming sites I follow, rebuilt hourly</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://ibaciu6.github.io/rss-generator/reader.html">
+            <span class="link-label">Reader</span>
+            <span class="link-desc">Read the feeds in the browser, no account needed</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://ibaciu6.github.io/rss-generator/feeds.opml">
+            <span class="link-label">OPML file</span>
+            <span class="link-desc">Subscribe to every feed at once in your own reader</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://github.com/ibaciu6">
+            <span class="link-label">GitHub</span>
+            <span class="link-desc">Source, extensions, and everything else I make</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
 
-<script>
-const LANG_COLORS = {
-  Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6',
-  Java: '#b07219', HTML: '#e34c26', CSS: '#563d7c', Shell: '#89e051',
-};
-
-const REPOS = [
-  { name:'rss-generator', url:'https://github.com/ibaciu6/rss-generator', desc:'Config-driven RSS feed generator for streaming sites. Scrapes Romanian/English sources, enriches with TMDb posters, deploys to GitHub Pages.', lang:'Python', updated:'2026-08-02', rss:true },
-  { name:'ai-launcher', url:'https://github.com/ibaciu6/ai-launcher', desc:'Single-file Bash launcher that detects installed AI coding CLIs, lets you choose one interactively, and launches it.', lang:'Shell', updated:'2026-10-29' },
-  { name:'whatsapp-media-scraper', url:'https://github.com/ibaciu6/whatsapp-media-scraper', desc:'WhatsApp group media scraper with interactive menu.', lang:'JavaScript', updated:'2026-08-02' },
-  { name:'spotify-youtube-downloader', url:'https://github.com/ibaciu6/spotify-youtube-downloader', desc:'Spotify and YouTube downloader with WebUI.', lang:'Python', updated:'2026-08-02' },
-  { name:'process-video', url:'https://github.com/ibaciu6/process-video', desc:'Video processing tool.', lang:'Python', updated:'2026-08-02' },
-  { name:'facebook-downloader', url:'https://github.com/ibaciu6/facebook-downloader', desc:'Facebook video downloader tool.', lang:'Python', updated:'2026-08-02' },
-  { name:'capcut-exporter', url:'https://github.com/ibaciu6/capcut-exporter', desc:'Download rendered videos from your CapCut cloud projects via the web editor API.', lang:'Python', updated:'2026-08-02' },
-  { name:'headermod', url:'https://github.com/ibaciu6/headermod', desc:'Modify HTTP request/response headers per profile — MV3 extension for Chrome & Firefox.', lang:'JavaScript', updated:'2026-08-01' },
-  { name:'dynamics-365-text-resizer', url:'https://github.com/ibaciu6/dynamics-365-text-resizer', desc:'Chrome and Firefox extension that makes text fields in Dynamics 365 vertically resizable and auto-fits them to their content.', lang:'JavaScript', updated:'2026-07-24' },
-];
-
-function render() {
-  const grid = document.getElementById('repoGrid');
-  grid.innerHTML = REPOS.sort((a, b) => new Date(b.updated) - new Date(a.updated)).map(r => {
-    const color = LANG_COLORS[r.lang] || '#8b949e';
-    return `<a class="repo-card" href="${r.url}" target="_blank" rel="noopener">
-      <div class="rc-header">
-        <span class="rc-icon">${r.rss ? '&#128225;' : '&#128196;'}</span>
-        <span class="rc-name">${r.name}</span>
-      </div>
-      <div class="rc-desc">${r.desc || 'No description'}</div>
-      <div class="rc-footer">
-        <span class="rc-lang"><span class="ldot" style="background:${color}"></span>${r.lang}</span>
-      </div>
-    </a>`;
-  }).join('');
-}
-
-document.addEventListener('DOMContentLoaded', render);
-</script>
+    <footer>
+      &copy; 2026 Ionut Baciu &middot; <a href="https://github.com/ibaciu6/ibaciu6.github.io">source</a>
+    </footer>
+  </main>
 </body>
 </html>
