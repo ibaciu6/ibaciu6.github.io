@@ -1,206 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ionut Baciu</title>
-  <meta name="description" content="Ionut Baciu — I build small, useful tools for the web with Python and JavaScript.">
-  <meta name="theme-color" content="#08080a">
-  <meta property="og:title" content="Ionut Baciu">
-  <meta property="og:description" content="I build small, useful tools for the web with Python and JavaScript.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ibaciu6.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EIB%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #08080a;
-      --panel: #101014;
-      --border: #232329;
-      --text: #fafafa;
-      --muted: #a6a6b0;
-      --faint: #8b8b95;
-      --accent: #60a5fa;
-      --accent-strong: #2563eb;
-      --accent-strong-hover: #1d4ed8;
-      --radius: 18px;
-      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    /* soft ambient light */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: 0;
-      width: 60vmax;
-      height: 60vmax;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.16;
-      pointer-events: none;
-    }
-    body::before { top: -28vmax; left: -20vmax; background: #2563eb; }
-    body::after { bottom: -32vmax; right: -18vmax; background: #7c3aed; }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ionut Baciu</title>
+<meta name="description" content="Ionut Baciu — I build small, useful tools for the web with Python and JavaScript.">
+<style>
+ :root{--bg:#1e1e2e;--mantle:#181825;--surface:#313244;--text:#cdd6f4;--muted:#a6adc8;--accent:#cba6f7;--blue:#89b4fa;--green:#a6e3a1;--border:#45475a;--on-accent:#1e1e2e}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(1.25rem,5vw,4rem) 1.25rem}
+.wrap{max-width:64rem;margin:auto}header{display:flex;justify-content:space-between;gap:1rem;align-items:start;flex-wrap:wrap}
+.identity{display:flex;gap:1.15rem;align-items:center}.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--accent);font:700 1.9rem Georgia,serif}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.03em;line-height:1.1}.handle{font-family:ui-monospace,Menlo,monospace;color:var(--accent)}
+.tagline{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600;margin-top:2.5rem}.bio{color:var(--muted);max-width:38rem;margin-top:.6rem}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:3rem 0 1rem}
+.card{background:var(--mantle);border:1px solid var(--border);border-radius:18px;padding:1.6rem}
+.featured{border-color:var(--accent)}.card h3{font-size:1.35rem}.card p{color:var(--muted);margin-top:.5rem;max-width:44rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.chip{border:1px solid var(--border);border-radius:999px;padding:.2rem .7rem;font-size:.82rem;color:var(--muted)}
+.links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}.btn{background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--border)}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}.grid .card h3{font-size:1.1rem}
+.lang{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--green)}
+footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s ease}.card:hover{transform:translateY(-2px)}}
+@media(max-width:30rem){.avatar{width:64px;height:64px;font-size:1.4rem}.btn{flex:1;text-align:center}}
+</style></head>
+<body><div class="wrap">
+<header><div class="identity"><div class="avatar" aria-hidden="true">IB</div><div><h1>Ionut Baciu</h1><p class="handle">@ibaciu6</p></div></div>
+</header>
 
-    .panel {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 42rem;
-      background: linear-gradient(180deg, rgba(24, 24, 29, 0.92), rgba(16, 16, 20, 0.96));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.75rem, 5vw, 3.25rem);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
+<p class="tagline">I build small, useful tools for the web.</p>
+<p class="bio">I turn repetitive, annoying tasks into something quiet and automatic — mostly with Python and JavaScript.</p>
 
-    .identity { display: flex; align-items: center; gap: 1.15rem; }
-    .avatar {
-      flex-shrink: 0;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #60a5fa, #a78bfa);
-    }
-    .avatar span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--panel);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text);
-    }
-    h1 {
-      font-size: clamp(1.7rem, 4.5vw, 2.15rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-    .handle {
-      margin-top: 0.3rem;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-    }
+<h2>Featured</h2>
+<article class="card featured"><p class="lang">Python · GitHub Actions · GitHub Pages</p><h3>RSS Generator</h3>
+<p>Generates RSS feeds from web sources and enriches them with posters and metadata — with a built-in reader and a streaming player, published as a static site.</p>
+<div class="chips"><span class="chip">Feeds</span><span class="chip">Reader</span><span class="chip">Player</span></div>
+<div class="links"><a class="btn" href="https://ibaciu6.github.io/rss-generator/reader.html">Open reader</a><a class="btn ghost" href="https://ibaciu6.github.io/rss-generator/">Feeds</a><a class="btn ghost" href="https://github.com/ibaciu6/rss-generator">GitHub</a></div></article>
 
-    .tagline {
-      margin-top: 2rem;
-      font-size: clamp(1.12rem, 2.6vw, 1.3rem);
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-    .bio { margin-top: 0.9rem; color: var(--muted); font-size: 0.98rem; max-width: 36rem; }
-    .bio p + p { margin-top: 0.8rem; }
-    .bio strong { color: var(--text); font-weight: 600; }
+<h2>Projects</h2><div class="grid">
+<article class="card"><p class="lang">JavaScript · Chrome / Edge / Firefox</p><h3>HeaderMod</h3><p>Modify HTTP request and response headers using profiles — a browser extension for working with header profiles.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/headermod">GitHub</a></div></article>
+<article class="card"><p class="lang">JavaScript · Tampermonkey</p><h3>Userscripts</h3><p>Small browser scripts that smooth out everyday annoyances on streaming and community sites.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/userscripts">GitHub</a></div></article>
+<article class="card"><p class="lang">JavaScript · Chrome / Edge / Firefox</p><h3>Dynamics 365 Text Resizer</h3><p>A browser extension that makes text fields easier to read and edit.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/dynamics-365-text-resizer">GitHub</a></div></article>
+</div>
 
-    .cta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-top: 2.35rem;
-      padding-top: 1.9rem;
-      border-top: 1px solid var(--border);
-    }
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.8rem 1.3rem;
-      border-radius: 10px;
-      background: var(--accent-strong);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
-      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .cta svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .cta .arrow { font-size: 0.95rem; transition: transform 0.15s ease; }
-    .cta:hover {
-      background: var(--accent-strong-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
-    }
-    .cta:hover .arrow { transform: translate(2px, -2px); }
-    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .cta-note { font-size: 0.82rem; color: var(--faint); }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      margin-top: 1.5rem;
-      font-size: 0.76rem;
-      color: #6f6f79;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
-    @media (max-width: 30rem) {
-      .avatar { width: 68px; height: 68px; }
-      .avatar span { font-size: 1.5rem; }
-      .cta { width: 100%; justify-content: center; }
-      .cta-note { width: 100%; text-align: center; }
-    }
-  </style>
-</head>
-<body>
-  <main class="panel">
-    <header class="identity">
-      <div class="avatar" aria-hidden="true"><span>IB</span></div>
-      <div>
-        <h1>Ionut Baciu</h1>
-        <p class="handle">@ibaciu6</p>
-      </div>
-    </header>
-
-    <p class="tagline">I build small, useful tools for the web.</p>
-
-    <div class="bio">
-      <p>
-        I turn repetitive, annoying tasks into something quiet and automatic —
-        mostly with Python and JavaScript.
-      </p>
-    </div>
-
-    <div class="cta-row">
-      <a class="cta" href="https://github.com/ibaciu6?tab=repositories">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
-        </svg>
-        Repositories
-        <span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <p class="cta-note">All public code lives on GitHub.</p>
-    </div>
-  </main>
-
-  <footer>&copy; 2026 Ionut Baciu</footer>
-</body>
-</html>
+<footer><span>© 2026 Ionut Baciu</span><a href="https://github.com/ibaciu6?tab=repositories">All repositories ↗</a></footer>
+</div>
+</body></html>
