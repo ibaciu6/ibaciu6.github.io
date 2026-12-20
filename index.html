@@ -4,6 +4,9 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ionut Baciu</title>
 <meta name="description" content="Ionut Baciu — I build small, useful tools for the web with Python and JavaScript.">
+<link rel="canonical" href="https://ibaciu6.github.io/">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Ionut Baciu">
 <style>
  :root{--bg:#1e1e2e;--mantle:#181825;--surface:#313244;--text:#cdd6f4;--muted:#a6adc8;--accent:#cba6f7;--blue:#89b4fa;--green:#a6e3a1;--border:#45475a;--on-accent:#1e1e2e}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(1.25rem,5vw,4rem) 1.25rem}
@@ -15,7 +18,9 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mu
 .card{background:var(--mantle);border:1px solid var(--border);border-radius:18px;padding:1.6rem}
 .featured{border-color:var(--accent)}.card h3{font-size:1.35rem}.card p{color:var(--muted);margin-top:.5rem;max-width:44rem}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.chip{border:1px solid var(--border);border-radius:999px;padding:.2rem .7rem;font-size:.82rem;color:var(--muted)}
-.links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}.btn{background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:10px}
+.links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}.btn{background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);font-weight:700;padding:.65rem 1.1rem;border-radius:0 0 10px 0;z-index:1}.skip:focus{left:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
 .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--border)}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}.grid .card h3{font-size:1.1rem}
 .lang{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--green)}
@@ -29,12 +34,15 @@ footer a{color:var(--blue)}
 <meta property="og:title" content="Ionut Baciu">
 <meta property="og:description" content="I build small, useful tools for the web with Python and JavaScript.">
 <meta property="og:url" content="https://ibaciu6.github.io/">
+<meta property="og:image" content="https://ibaciu6.github.io/favicon.svg">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ionut Baciu","url":"https://ibaciu6.github.io/","sameAs":["https://github.com/ibaciu6"]}</script>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header><div class="identity"><div class="avatar" aria-hidden="true">IB</div><div><h1>Ionut Baciu</h1><p class="handle">@ibaciu6</p></div></div>
 </header>
 
+<main id="main">
 <p class="tagline">I build small, useful tools for the web.</p>
 <p class="bio">I turn repetitive, annoying tasks into something quiet and automatic — mostly with Python and JavaScript.</p>
 
@@ -45,11 +53,14 @@ footer a{color:var(--blue)}
 <div class="links"><a class="btn" href="https://ibaciu6.github.io/rss-generator/reader.html">Open reader</a><a class="btn ghost" href="https://ibaciu6.github.io/rss-generator/">Feeds</a><a class="btn ghost" href="https://github.com/ibaciu6/rss-generator">GitHub</a></div></article>
 
 <h2>Projects</h2><div class="grid">
+<article class="card"><p class="lang">Kotlin · Android / Fire TV</p><h3>RSS Player</h3><p>An Android and Fire TV app for watching with the built-in player, with ad and popup blocking.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/rss-player-app" aria-label="RSS Player on GitHub (external)">GitHub</a><a class="btn ghost" href="https://github.com/ibaciu6/rss-player-app/releases" aria-label="RSS Player releases (external)">Releases</a></div></article>
+<article class="card"><p class="lang">Kotlin · Android</p><h3>RSS Reader</h3><p>An Android reader for the feeds — folders, unread counts, starred items and an offline cache.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/rss-reader-app" aria-label="RSS Reader on GitHub (external)">GitHub</a><a class="btn ghost" href="https://github.com/ibaciu6/rss-reader-app/releases" aria-label="RSS Reader releases (external)">Releases</a></div></article>
 <article class="card"><p class="lang">JavaScript · Chrome / Edge / Firefox</p><h3>HeaderMod</h3><p>Modify HTTP request and response headers using profiles — a browser extension for working with header profiles.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/headermod">GitHub</a></div></article>
 <article class="card"><p class="lang">JavaScript · Tampermonkey</p><h3>Userscripts</h3><p>Small browser scripts that smooth out everyday annoyances on streaming and community sites.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/userscripts">GitHub</a></div></article>
 <article class="card"><p class="lang">JavaScript · Chrome / Edge / Firefox</p><h3>Dynamics 365 Text Resizer</h3><p>A browser extension that makes text fields easier to read and edit.</p><div class="links"><a class="btn ghost" href="https://github.com/ibaciu6/dynamics-365-text-resizer">GitHub</a></div></article>
 </div>
 
-<footer><span>© 2026 Ionut Baciu</span><a href="https://github.com/ibaciu6?tab=repositories">All repositories ↗</a></footer>
+</main>
+<footer><span>© 2026 Ionut Baciu</span><a href="https://github.com/ibaciu6?tab=repositories" aria-label="All repositories on GitHub (external)">All repositories ↗</a></footer>
 </div>
 </body></html>
